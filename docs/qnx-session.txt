@@ -1,0 +1,42 @@
+# uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# pidin -f anp | grep -E "name|interlockd|turntable|dosimetry|linacfs|legacyd|bridge"
+     pid name                                                                             prio 
+ 2875414 ./interlockd                                                                      30f 
+ 2887705 ./linacfs                                                                         10r 
+ 2887706 ./legacyd                                                                         10r 
+ 2887710 ./bridge                                                                           9r 
+ 2998290 data/home/root/linac/turntable                                                    30r 
+ 3006485 data/home/root/linac/dosimetry                                                    30r 
+
+# ls -l /dev/linac /dev/name/local
+crw-rw-rw-  1 root root 0,   1 2026-12-15 13:56 /dev/linac
+
+/dev/name/local:
+total 0
+nrw-rw-rw-  1 root root 0 2026-12-15 13:56 linac-legacy
+nrw-rw-rw-  1 root root 0 2026-12-15 13:56 linac-sentinel
+
+# echo "mode x; dose 200" > /dev/linac; sleep 2; echo beam > /dev/linac; sleep 0.5; cat /dev/linac
+LINAC Sentinel (simulation only)
+state      BEAM ON
+mode       X-RAY   accelerator current X-RAY
+turntable  X-RAY TARGET   CONFIRMED
+dosimetry  CONFIRMED
+dose       48.0 / 200 cGy   beam ON
+prescription gen 3   trips 0   last trip within deadline: PASS
+--
+[   9.48] dosimetry heartbeat lost
+[   9.57] dosimetry online
+[   9.57] turntable online
+[  10.53] prescription gen 2: mode X-RAY
+[  10.53] prescription gen 3: dose 200 cGy
+[  12.55] beam on: X-RAY, 200 cGy, gen 3
+
+# slay dosimetry; sleep 0.2; cat /dev/linac | tail -4
+[  10.53] prescription gen 2: mode X-RAY
+[  10.53] prescription gen 3: dose 200 cGy
+[  12.55] beam on: X-RAY, 200 cGy, gen 3
+[  13.59] TRIP: dosimetry process died - beam forced off
+
