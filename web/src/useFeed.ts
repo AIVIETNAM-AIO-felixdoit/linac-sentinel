@@ -13,6 +13,8 @@ const params = new URLSearchParams(location.search)
 const BRIDGE = params.get('bridge') ?? 'http://127.0.0.1:8080'
 const AT = params.has('at') ? Number(params.get('at')) * 1000 : null // freeze replay at t seconds
 const START_REPLAY = params.get('scenario')
+// Frame-exact capture: the recorder sets window.__t (ms) before each screenshot.
+const EXT_CLOCK = params.has('extclock')
 const FORCE_REPLAY =
   params.has('replay') || !['localhost', '127.0.0.1'].includes(location.hostname)
 
@@ -74,12 +76,13 @@ export function useFeed() {
         let i = 0
         const step = () => {
           if (!alive) return
-          const el = AT ?? performance.now() - start
+          const ext = (window as unknown as { __t?: number }).__t
+          const el = AT ?? (EXT_CLOCK ? (ext ?? 0) : performance.now() - start)
           while (i < frames.length - 1 && frames[i + 1].t - t0 <= el) i++
           setFrame(frames[i])
           setProgress(span ? Math.min(1, el / span) : 1)
           if (AT !== null) return
-          if (el < span + 4000) raf = requestAnimationFrame(step)
+          if (EXT_CLOCK || el < span + 4000) raf = requestAnimationFrame(step)
           else setReplayNonce((n) => n + 1) // loop
         }
         raf = requestAnimationFrame(step)
