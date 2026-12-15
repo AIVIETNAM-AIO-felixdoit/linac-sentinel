@@ -7,14 +7,14 @@
 **A simulated radiotherapy treatment controller on QNX 8.0 that refuses to fire on a stale confirmation and cuts the beam the moment a subsystem process dies, shown next to a legacy controller fed the same keystrokes.**
 
 [![Live demo](https://img.shields.io/badge/demo-linac--sentinel.vercel.app-3ee6a8?style=flat-square)](https://linac-sentinel.vercel.app)
-[![Video](https://img.shields.io/badge/video-YouTube-ff4a4a?style=flat-square)](VIDEO_URL)
+[![Video](https://img.shields.io/badge/video-YouTube-ff4a4a?style=flat-square)](https://youtu.be/Q4HGAwSGkQQ)
 [![QNX SDP 8.0](https://img.shields.io/badge/QNX%20SDP-8.0-1f6feb?style=flat-square)](https://www.qnx.com/products/everywhere/)
 [![Category](https://img.shields.io/badge/QNX%20Global%20Hackathon-Robotics%20%26%20Medical-f5b301?style=flat-square)](https://qnx.devpost.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
 
 - **[Live demo](https://linac-sentinel.vercel.app)**: the 3D view replaying three runs recorded on a QNX 8.0 target, no install
-- **[Demo video](VIDEO_URL)**: under 3 minutes; the 3D scenes replay frames recorded from the QNX 8.0 target, the shell session is from the target itself
-- **[Devpost submission](DEVPOST_URL)**: write-up and gallery
+- **[Demo video](https://youtu.be/Q4HGAwSGkQQ)**: under 3 minutes; the 3D scenes replay frames recorded from the QNX 8.0 target, the shell session is from the target itself
+- **[Devpost submission](https://devpost.com/software/linac-sentinel)**: write-up and gallery
 - **[Codelab](docs/CODELAB.md)**: crash detection with `name_attach()` and `_PULSE_CODE_DISCONNECT` on QNX 8.0
 - Built from scratch during the **[QNX Global Hackathon](https://qnx.devpost.com)** (Devpost, November to December 2026)
 
