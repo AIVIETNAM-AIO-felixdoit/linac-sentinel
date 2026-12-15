@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
 
 - **[Live demo](https://linac-sentinel.vercel.app)**: the 3D view replaying three runs recorded on a QNX 8.0 target, no install
-- **[Demo video](VIDEO_URL)**: under 3 minutes, filmed against the running QNX target
+- **[Demo video](VIDEO_URL)**: under 3 minutes; the 3D scenes replay frames recorded from the QNX 8.0 target, the shell session is from the target itself
 - **[Devpost submission](DEVPOST_URL)**: write-up and gallery
 - **[Codelab](docs/CODELAB.md)**: crash detection with `name_attach()` and `_PULSE_CODE_DISCONNECT` on QNX 8.0
 - Built from scratch during the **[QNX Global Hackathon](https://qnx.devpost.com)** (Devpost, November to December 2026)
